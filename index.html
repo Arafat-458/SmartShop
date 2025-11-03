@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 bg-white shadow z-50">
+     <h1 class="text-2xl font-bold">SmartShop</h1> 
+    <nav class="flex justify-center space-x-8 py-4 text-lg font-semibold">
+      <a href="#home" class="nav-link text-blue-600 border-b-2 border-blue-600">Home</a>
+      <a href="#products" class="nav-link text-gray-600 hover:text-blue-600">Products</a>
+      <a href="#reviews" class="nav-link text-gray-600 hover:text-blue-600">Reviews</a>
+      <a href="#contact" class="nav-link text-gray-600 hover:text-blue-600">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <section id="home" class="relative w-full h-64 overflow-hidden shadow-lg" style="height: 90vh;">
+    <div class="banner-slides w-full h-full">
+      <img src="images/new arrival.jpg" class="slide w-full h-full object-cover hidden" />
+      <img src="images/Promotional.jpg" class="slide w-full h-full object-cover hidden" />
+      <img src="images/Stock clearance.jpg" class="slide w-full h-full object-cover hidden" />
+      <img src="images/Winter sale.jpg" class="slide w-full h-full object-cover hidden" />
+    </div>
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white px-2 py-1 shadow">❮</button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white px-2 py-1 shadow">❯</button>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-10 px-4">
+    <h2 class="text-2xl font-bold text-center mb-6">Products</h2>
+    <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- Cart -->
+  <section id="cart" class="px-4 py-10 bg-white shadow-md max-w-3xl mx-auto">
+    <h2 class="text-xl font-bold mb-4">Shopping Cart</h2>
+    <div id="cart-items" class="space-y-2"></div>
+    <div class="mt-6 space-y-2">
+      <p>Subtotal: $<span id="subtotal">0</span></p>
+      <p>Delivery: $<span id="delivery">5</span></p>
+      <p>Shipping: $<span id="shipping">10</span></p>
+      <p>Discount: $<span id="discount">0</span></p>
+      <p class="font-bold">Total: $<span id="total">0</span></p>
+      <input type="text" id="coupon" placeholder="Enter coupon code" class="border p-2 w-full mt-2" />
+      <button onclick="applyCoupon()" class="bg-blue-600 text-white px-4 py-2 mt-2">Apply Coupon</button>
+    </div>
+  </section>
+
+<!-- contact form -->
+
+<section class="mt-20 mb-20">
+     <div class="flex justify-center">
+      <div id="contact" class="bg-white p-6  rounded-lg shadow w-full max-w-2xl">
+        <h4 class="text-xl font-semibold  mb-2">Contact Us</h4>
+        <form id="contactForm" class="space-y-3">
+          <input id="name" type="text" placeholder="Name" class="w-full px-3 py-2 border rounded" required />
+          <input id="email" type="email" placeholder="Email" class="w-full px-3 py-2 border rounded" required />
+          <textarea id="message" rows="4" placeholder="Message" class="w-full px-3 py-2 border rounded" required></textarea>
+          <div class="flex items-center space-x-3">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Send</button>
+            <div id="contactMsg" class="text-sm text-green-600 hidden">Thank you! We'll reply soon.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+    </section>
+
+
+<!-- About us -->
+
+<section id="about" class="mb-10 bg-white p-6 rounded-lg shadow">
+  <h3 class="text-2xl font-bold mb-4">About Us</h3>
+  <p class="mb-4">
+    SmartShop is a demo project designed to showcase a responsive and dynamic e-commerce
+    frontend built entirely with <strong>HTML</strong>, <strong>Tailwind CSS</strong>, and
+    <strong>vanilla JavaScript (DOM)</strong>.
+  </p>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="flex items-center space-x-4">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.3J0XH0zoFltviV8PFO99dAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+           alt="team member"
+           class="w-24 h-24 object-cover rounded-full" />
+      <div>
+        <div class="font-semibold">Md. Bayzid Rahman</div>
+        <div class="text-sm text-gray-500">Project Lead / Frontend Developer</div>
+      </div>
+    </div>
+    <div class="flex items-center space-x-4">
+      <img src="https://img.freepik.com/premium-photo/industrial-designer-digital-avatar-generative-ai_934475-9370.jpg?w=2000"
+           alt="team member"
+           class="w-24 h-24 object-cover rounded-full" />
+      <div>
+        <div class="font-semibold">Arafat Rahman</div>
+        <div class="text-sm text-gray-500">Designer</div>
+      </div>
+    </div>
+  </div>
+</section>
+    
+<!-- footer -->
+<footer class="bg-gray-800 text-gray-200 py-6">
+    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-6">
+      <div>
+        <h5 class="font-bold mb-2">Contact</h5>
+        <p class="text-sm">info@smartshop.example</p>
+        <p class="text-sm">+123 456 7890</p>
+      </div>
+      <div>
+        <h5 class="font-bold mb-2">Quick Links</h5>
+        <a href="#products" class="block hover:underline text-sm">Products</a>
+        <a href="#about" class="block hover:underline text-sm">About</a>
+      </div>
+      <div>
+        <h5 class="font-bold mb-2">© <span id="year"></span> SmartShop</h5>
+        <p class="text-sm">Built with Tailwind & JS DOM.</p>
+      </div>
+    </div>
+    <div class="container mx-auto px-6 mt-6 flex justify-end">
+      <button id="backToTop" class="px-3 py-2 bg-blue-600 text-white rounded-full">Back to Top</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
